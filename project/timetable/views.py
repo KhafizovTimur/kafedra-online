@@ -16,7 +16,7 @@ FORMS = {"full_time": "Очная форма", "part_time": "Заочная фо
 TYUMEN = timezone(timedelta(hours=5))
 DETAILS = json.loads((ROOT / "data" / "teacher-details.json").read_text(encoding="utf-8"))
 RETAKES = json.loads((ROOT / "data" / "retakes.json").read_text(encoding="utf-8"))
-RETAKE_COURSE = "https://educon2.tyuiu.ru/course/view.php?id=28774"
+RETAKE_COURSE = "https://educon2.tyuiu.ru/course/view.php?id=24502"
 DEPARTMENTS = {
     (search_key(row["name"]), row["institute"]): row for row in DETAILS["departments"]
 }
@@ -30,7 +30,8 @@ def url(path="/", **params):
 def layout(title, content, root="/"):
     script = f'<script src="{root}assets/session-dates.js" defer></script><script src="{root}pages.js" defer></script>'
     script += f'<script src="{root}assets/teacher-tools.js" defer></script>'
-    return LAYOUT.substitute(title=escape(title), source=SOURCE, content=content, root=root, script=script)
+    return LAYOUT.substitute(title=escape(title), source=SOURCE, content=content, root=root, script=script,
+                             library=f'<a class="doc-link" href="{root}documents/">Документы</a>')
 
 
 def initials(name):
@@ -190,26 +191,30 @@ def format_date(value):
     return date.fromisoformat(value).strftime("%d.%m.%Y")
 
 
-def retake_sources(row):
-    references = (
-        f'{escape(RETAKES["sources"][ref["document"]])}, стр. {ref["page"]}'
-        for ref in row["sources"]
-    )
+def retake_sources(row, local=False):
+    references = []
+    for ref in row["sources"]:
+        doc, page = ref["document"], int(ref["page"])
+        label = f'{escape(RETAKES["sources"][doc])}, стр. {page}'
+        if local or doc != "8":  # 8 is a local archive with no public URL.
+            base = "/" if local else "../../"
+            label = f'<a href="{base}documents/?ref={int(doc)}&amp;p={page}">{label}</a>'
+        references.append(label)
     return f'<small class="muted">Источник · {" · ".join(references)}</small>'
 
 
-def commission_list(rows):
+def commission_list(rows, local=False):
     entries = []
     for row in rows:
         role = "Председатель комиссии" if row["chair"] else "Член комиссии"
         note = f'<br><small>{escape(row["note"])}</small>' if "note" in row else ""
         entries.append(f'''<li data-date="{row['date']}" data-time="{escape(row['time'])}" data-place="{escape(row['place'])}"><strong>{format_date(row["date"])} · {escape(row["time"])}</strong><br>
           {escape(row["subject"])}<br>{escape(row["groups"])}<br>
-          {escape(row["place"])} · {role}{note}<br>{retake_sources(row)}</li>''')
+          {escape(row["place"])} · {role}{note}<br>{retake_sources(row, local)}</li>''')
     return f'<ul class="retake-list">{"".join(entries)}</ul>'
 
 
-def retake_view(weekly, commissions, archive):
+def retake_view(weekly, commissions, archive, local=False):
     today = datetime.now(TYUMEN).date().isoformat()
     active_weekly = [row for row in weekly if row["until"] >= today]
     upcoming = [row for row in commissions if row["date"] >= today]
@@ -223,13 +228,13 @@ def retake_view(weekly, commissions, archive):
             windows.append(f'''<li data-weekday="{row['weekday']}" data-from="{row['from']}" data-until="{row['until']}" data-parity="{row['parity']}" data-time="{escape(row['time'])}" data-place="{escape(row['place'])}"><strong>{day}{parity} · {escape(row["time"])}</strong><br>
               {escape(row["place"])}<br>
               <small class="muted">С {format_date(row["from"])} по {format_date(row["until"])}</small><br>
-              {retake_sources(row)}</li>''')
+              {retake_sources(row, local)}</li>''')
         parts.append(f'<div id="weekly"><h3>Еженедельный приём</h3><ul class="retake-list">{"".join(windows)}</ul></div>')
     if commissions:
         hidden_upcoming = "" if upcoming else " hidden"
         hidden_past = "" if past else " hidden"
-        parts.append(f'<div id="commissions"{hidden_upcoming}><h3>Комиссии по датам</h3>{commission_list(upcoming)}</div>')
-        parts.append(f'<details id="past-commissions"{hidden_past}><summary>Прошедшие комиссии</summary>{commission_list(past)}</details>')
+        parts.append(f'<div id="commissions"{hidden_upcoming}><h3>Комиссии по датам</h3>{commission_list(upcoming, local)}</div>')
+        parts.append(f'<details id="past-commissions"{hidden_past}><summary>Прошедшие комиссии</summary>{commission_list(past, local)}</details>')
     hidden_empty = " hidden" if active_weekly or upcoming else ""
     parts.append(f'<p id="no-retakes" class="muted"{hidden_empty}>Актуальный график пересдач в карточке не указан.</p>')
     if archive:
@@ -246,7 +251,7 @@ def retake_view(weekly, commissions, archive):
     return "".join(parts)
 
 
-def appointments_view(teacher):
+def appointments_view(teacher, local=False):
     record = teacher_details(teacher)
     retakes = RETAKES["teachers"].get(str(teacher["id"]), {})
     if retakes.get("name") != teacher["name"]:
@@ -267,7 +272,7 @@ def appointments_view(teacher):
     return f'''<div class="appointment-panels">
       <section class="side-panel"><h2>Консультации</h2>{consultations}</section>
       <section class="side-panel" id="retakes"><h2>Пересдачи</h2>
-        {retake_view(weekly, commissions, record.get("retake_archive", []))}
+        {retake_view(weekly, commissions, record.get("retake_archive", []), local)}
       </section></div>'''
 
 
@@ -324,7 +329,7 @@ def teacher_view(teacher, lessons, weeks, period, query, mode, page, updated, *,
             <div id="week-schedule" aria-live="polite">{schedule_view(lessons)}</div>
             {templates}
           </section>
-          {appointments_view(teacher)}
+          {appointments_view(teacher, not static)}
           </div>
           <aside class="teacher-sidebar"><section class="side-panel"><h2>Источник расписания</h2>
             <p>Расписание взято с <a href="{SOURCE}">сайта ТИУ ↗</a></p>

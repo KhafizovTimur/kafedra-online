@@ -1,0 +1,41 @@
+<section class="docs-hero">
+  <div class="container">
+    <div class="doc-top"><h1>Документы</h1><span id="summary" class="muted" role="status">Загружаем каталог…</span></div>
+    <p class="lead">Графики и комиссии можно посмотреть в выписках. Из ЭдуКона доступен только курс ИМЦТ. Для просмотра оригиналов нужен вход в курс.</p>
+    <div class="search-docs">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="query" type="search" aria-label="Поиск по документам" placeholder="Фамилия, группа, предмет или название" maxlength="160" autocomplete="off">
+    </div>
+    <div class="suggestions">Например <button>Абросимова</button><button>ИСПб-25-1</button><button>Консультации</button><button>Стипендия</button></div>
+  </div>
+</section>
+<div class="container doc-grid">
+  <aside>
+    <h2>Разделы</h2><div id="kinds"></div>
+    <div class="filter-set">
+      <label>Источник<select id="source"><option value="">Все источники</option><option value="edu">ЭдуКон · ИМЦТ</option><option value="vk">ВКонтакте</option></select></label>
+      <label>Кафедра<select id="dept"><option value="">Все кафедры</option></select></label>
+      <label>Группа<select id="group"><option value="">Все группы</option></select></label>
+      <label>Срок<select id="period"><option value="">Все даты</option><option value="active">Сегодня и позже</option><option value="past">Прошедшие</option><option value="none">Срок не подтверждён</option></select></label>
+    </div>
+    <button id="reset">Сбросить фильтры</button>
+    <details><summary>Об источниках</summary><p>ЭдуКон доступен после входа. Из ВК загружена часть открытых вложений. Просмотр и скачивание доступны на странице источника.</p><div id="sources"></div></details>
+  </aside>
+  <section class="docs-results">
+    <div class="result-bar"><h2 id="found" aria-live="polite">Все документы</h2>
+      <select id="sort" aria-label="Сортировка"><option value="smart">По важности</option><option value="date">Сначала поздние даты</option><option value="title">По названию</option><option value="size">По размеру</option></select>
+    </div>
+    <p id="sort-note" class="muted"></p><div id="files"></div>
+    <button id="more" hidden>Показать ещё</button>
+  </section>
+</div>
+<dialog id="reader" aria-labelledby="reader-title">
+  <div class="reader-head"><h2 id="reader-title"></h2><button id="close" aria-label="Закрыть">×</button></div>
+  <div class="reader-info"><div id="original"></div><p id="alert" hidden></p></div>
+  <div class="reader-tools">
+    <a id="download">Оригинал</a>
+    <a id="extract" hidden download>Скачать выписку</a>
+  </div>
+  <div id="paper" hidden></div>
+  <div id="notice"></div>
+</dialog>

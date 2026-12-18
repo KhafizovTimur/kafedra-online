@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .database import PAGE_SIZE, connect
 from .source import ROOT
-from .views import RETAKES, affiliation, default_period, search_view, teacher_view
+from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, teacher_view
 
 
 def catalog_data(db, teachers):
@@ -27,6 +27,26 @@ def catalog_data(db, teachers):
             ]
         records.append(entry)
     return {"pageSize": PAGE_SIZE, "teachers": records}
+
+
+def public_documents(teachers):
+    """Only public links and events already present on public teacher cards."""
+    data = json.loads((ROOT / "data/document-links.json").read_text(encoding="utf-8"))
+    refs = {item["ref"]: item for item in data["items"] if "ref" in item}
+    for teacher in teachers:
+        record = RETAKES["teachers"].get(str(teacher["id"]))
+        if not record or record["name"] != teacher["name"]:
+            continue
+        for event in record["weekly"] + record["commissions"]:
+            for source in event["sources"]:
+                item = refs.get(source["document"])
+                if item is None:
+                    continue
+                entry = {key: event[key] for key in ("weekday", "parity", "from", "until",
+                         "date", "time", "place", "subject", "groups") if key in event}
+                entry.update(teacher=teacher["name"], page=source["page"])
+                item.setdefault("events", []).append(entry)
+    return data
 
 
 def export(destination):
@@ -53,6 +73,17 @@ def export(destination):
     shutil.copyfile(web / "pages.js", destination / "pages.js")
     (destination / "index.html").write_text(search_view("", "name", [], {}, 0, 1, 1, static=True), encoding="utf-8")
     (destination / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # No private files, original scans or OCR dumps in the Pages export.
+    documents = destination / "documents"
+    documents.mkdir()
+    content = (web / "documents.html").read_text(encoding="utf-8-sig")
+    page = LAYOUT.substitute(root="../", title="Документы", source="https://timetable.tyuiu.ru/",
+        library='<a class="doc-link" href="../">К расписанию</a>',
+        content=content, script='<link rel="stylesheet" href="../assets/documents.css">'
+                               '<script defer src="../assets/documents.js"></script>')
+    (documents / "index.html").write_text(page, encoding="utf-8")
+    (documents / "index.json").write_text(json.dumps(public_documents(teachers),
+        ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     weeks = sorted(weeks)
     for teacher in teachers:
         periods = schedules[teacher["id"]]

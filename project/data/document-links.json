@@ -1,0 +1,1456 @@
+{
+  "updated": "2026-12-12T08:14+03:00",
+  "items": [
+    {
+      "title": "Регламент МООК",
+      "kind": "Регламенты",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 5491282,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1196410",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Регламент МООК"
+        }
+      ]
+    },
+    {
+      "title": "Изучение дисциплины на онлайн-курсе",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 13067,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=919929",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Изучение дисциплины на онлайн-курсе"
+        }
+      ]
+    },
+    {
+      "title": "Зачёт результатов онлайн-курса",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 13289,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=919931",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Зачёт результатов онлайн-курса"
+        }
+      ]
+    },
+    {
+      "title": "Ликвидация задолженности через онлайн-курс",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 13155,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=919932",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Ликвидация задолженности через онлайн-курс"
+        }
+      ]
+    },
+    {
+      "title": "Порядок ликвидации академической задолженности",
+      "kind": "Регламенты",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 2145070,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210440",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Порядок ликвидации академической задолженности"
+        }
+      ]
+    },
+    {
+      "title": "Сроки ликвидации академических задолженностей",
+      "kind": "Регламенты",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 802329,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210441",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Сроки ликвидации академических задолженностей"
+        }
+      ]
+    },
+    {
+      "title": "Приём задолженностей и консультации ИМЦТ",
+      "kind": "Графики",
+      "department": "",
+      "groups": [],
+      "until": "2026-12-30",
+      "warning": "",
+      "ext": "pdf",
+      "size": 2444997,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1193995",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Приём задолженностей и консультации ИМЦТ"
+        }
+      ],
+      "ref": "9"
+    },
+    {
+      "title": "Сроки аттестаций ИМЦТ",
+      "kind": "Графики",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 1034967,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1202383",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Сроки аттестаций ИМЦТ"
+        }
+      ]
+    },
+    {
+      "title": "Консультации по задолженностям · ноябрь",
+      "kind": "Графики",
+      "department": "КС",
+      "groups": [],
+      "until": "2026-11-30",
+      "warning": "",
+      "ext": "pdf",
+      "size": 138389,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210582",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Консультации по задолженностям · ноябрь"
+        }
+      ],
+      "ref": "10"
+    },
+    {
+      "title": "Станки и инструменты",
+      "kind": "Комиссии",
+      "department": "СИ",
+      "groups": [
+        "ИИПб-23-2",
+        "ИСТНб-24-1"
+      ],
+      "until": "2026-12-02",
+      "warning": "",
+      "ext": "pdf",
+      "size": 766019,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1204194",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Станки и инструменты"
+        }
+      ],
+      "ref": "1"
+    },
+    {
+      "title": "Математические дисциплины",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [],
+      "until": "2026-10-12",
+      "warning": "",
+      "ext": "pdf",
+      "size": 609312,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1204650",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математические дисциплины"
+        }
+      ],
+      "ref": "7"
+    },
+    {
+      "title": "ТТПП",
+      "kind": "Комиссии",
+      "department": "ТТПП",
+      "groups": [
+        "АСОиУб-25-1",
+        "СМАРТб-25-1"
+      ],
+      "until": "2026-11-10",
+      "warning": "",
+      "ext": "pdf",
+      "size": 446457,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1204948",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ТТПП"
+        }
+      ],
+      "ref": "2"
+    },
+    {
+      "title": "Физическая культура и спорт",
+      "kind": "Комиссии",
+      "department": "ВШФКиС",
+      "groups": [],
+      "until": "2026-12-15",
+      "warning": "",
+      "ext": "pdf",
+      "size": 289747,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1205087",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Физическая культура и спорт"
+        }
+      ],
+      "ref": "16"
+    },
+    {
+      "title": "Кибернетические системы",
+      "kind": "Комиссии",
+      "department": "КС",
+      "groups": [
+        "АСОиУб-23",
+        "ИИПб-23"
+      ],
+      "until": "2026-11-12",
+      "warning": "",
+      "ext": "pdf",
+      "size": 520635,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1205094",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Кибернетические системы"
+        }
+      ],
+      "ref": "3"
+    },
+    {
+      "title": "ТУР · Нефтегаз",
+      "kind": "Комиссии",
+      "department": "ТУР",
+      "groups": [
+        "ИСТНб-24-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 272013,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1205611",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ТУР · Нефтегаз"
+        }
+      ],
+      "ref": "11"
+    },
+    {
+      "title": "Математика",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "ИИПб-24-2"
+      ],
+      "until": "2026-11-16",
+      "warning": "",
+      "ext": "pdf",
+      "size": 348555,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1206485",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математика"
+        }
+      ],
+      "ref": "12"
+    },
+    {
+      "title": "Математика",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "РППб-24-1"
+      ],
+      "until": "2026-11-16",
+      "warning": "",
+      "ext": "pdf",
+      "size": 455755,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1206486",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математика"
+        }
+      ],
+      "ref": "13"
+    },
+    {
+      "title": "Физика",
+      "kind": "Комиссии",
+      "department": "Физика",
+      "groups": [],
+      "until": "2026-12-09",
+      "warning": "",
+      "ext": "pdf",
+      "size": 622550,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1207968",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Физика"
+        }
+      ],
+      "ref": "4"
+    },
+    {
+      "title": "Электроэнергетика",
+      "kind": "Комиссии",
+      "department": "ЭЭ",
+      "groups": [],
+      "until": "2026-12-01",
+      "warning": "",
+      "ext": "pdf",
+      "size": 66172,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209819",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Электроэнергетика"
+        }
+      ],
+      "ref": "22"
+    },
+    {
+      "title": "МТЭК",
+      "kind": "Комиссии",
+      "department": "МТЭК",
+      "groups": [
+        "АСОиУб-23-2",
+        "ИИПб-24-1",
+        "ИСТНб-24-1",
+        "РППб-24-1",
+        "СМАРТб-23-1"
+      ],
+      "until": "2026-12-07",
+      "warning": "",
+      "ext": "pdf",
+      "size": 26635,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209971",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "МТЭК"
+        }
+      ],
+      "ref": "21"
+    },
+    {
+      "title": "Интеллектуальные системы и технологии",
+      "kind": "Комиссии",
+      "department": "ИСТ",
+      "groups": [
+        "ИИПб-23-1",
+        "ИИПб-23-2",
+        "ИИПб-24-1",
+        "ИИПб-24-2",
+        "ИСТНб-23-1",
+        "ИСТНб-24-1",
+        "РППб-24-1",
+        "СМАРТб-23-1",
+        "СМАРТб-24-1",
+        "СМАРТб-25-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 1232163,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209972",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Интеллектуальные системы и технологии"
+        }
+      ],
+      "ref": "24"
+    },
+    {
+      "title": "Информационные и компьютерные технологии",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "ИСТНб-24-1",
+        "ИСПб-24-1",
+        "НТм-25-1",
+        "АСОиУб-23-1",
+        "АСОиУбз-22-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 610904,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209973",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Информационные и компьютерные технологии"
+        }
+      ],
+      "ref": "25"
+    },
+    {
+      "title": "Программирование и проектная деятельность",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "ИСПб-25-1"
+      ],
+      "until": "2026-11-03",
+      "warning": "",
+      "ext": "pdf",
+      "size": 345271,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209974",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Программирование и проектная деятельность"
+        }
+      ],
+      "ref": "26"
+    },
+    {
+      "title": "МТЭК",
+      "kind": "Комиссии",
+      "department": "МТЭК",
+      "groups": [
+        "СМАРТб-23",
+        "АСОиУб-23",
+        "ИСТНб-24",
+        "РППб-24"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 31085,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209990",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "МТЭК"
+        }
+      ],
+      "ref": "15"
+    },
+    {
+      "title": "Математика · 2 курс",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "ИБКСб-25"
+      ],
+      "until": "2026-11-11",
+      "warning": "",
+      "ext": "pdf",
+      "size": 312451,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1209992",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математика · 2 курс"
+        }
+      ],
+      "ref": "29"
+    },
+    {
+      "title": "ИКТ · Заочная форма",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "АСОиУбз-22"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 701686,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210168",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ИКТ · Заочная форма"
+        }
+      ],
+      "ref": "28"
+    },
+    {
+      "title": "Современные тенденции развития конструкций технических систем",
+      "kind": "Комиссии",
+      "department": "АТМ",
+      "groups": [
+        "АСОиУб-23-2",
+        "ИИПб-23-1",
+        "ИИПб-24-1",
+        "СМАРТб-23-1"
+      ],
+      "until": "2026-12-02",
+      "warning": "",
+      "ext": "pdf",
+      "size": 361185,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210169",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Современные тенденции развития конструкций технических систем"
+        }
+      ],
+      "ref": "5"
+    },
+    {
+      "title": "МиМУ",
+      "kind": "Комиссии",
+      "department": "МиМУ",
+      "groups": [
+        "АСОиУб-23-2",
+        "ИИПб-23-1",
+        "СМАРТб-24-1",
+        "ИСТНб-24-1"
+      ],
+      "until": "2026-11-25",
+      "warning": "",
+      "ext": "pdf",
+      "size": 37834,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210194",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "МиМУ"
+        }
+      ],
+      "ref": "20"
+    },
+    {
+      "title": "ТМ · ИОТ",
+      "kind": "Комиссии",
+      "department": "ТМ",
+      "groups": [
+        "ИИПб-23-2",
+        "ИСТНб-23-1",
+        "АСОиУб-23-2"
+      ],
+      "until": "2026-12-07",
+      "warning": "",
+      "ext": "pdf",
+      "size": 408415,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210195",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ТМ · ИОТ"
+        }
+      ],
+      "ref": "6"
+    },
+    {
+      "title": "Сити-фермерство и ВиВ",
+      "kind": "Комиссии",
+      "department": "ИСиС",
+      "groups": [
+        "ИИПб-24-1"
+      ],
+      "until": "2026-11-18",
+      "warning": "",
+      "ext": "pdf",
+      "size": 243334,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210333",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Сити-фермерство и ВиВ"
+        }
+      ],
+      "ref": "18"
+    },
+    {
+      "title": "ГиКД",
+      "kind": "Комиссии",
+      "department": "ГиКД",
+      "groups": [
+        "ИИПб-23-1"
+      ],
+      "until": "2026-12-01",
+      "warning": "",
+      "ext": "pdf",
+      "size": 36953,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210389",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ГиКД"
+        }
+      ],
+      "ref": "19"
+    },
+    {
+      "title": "УСиЖКХ",
+      "kind": "Комиссии",
+      "department": "УСиЖКХ",
+      "groups": [
+        "АСОиУб-23-2",
+        "ИСТНб-24-1"
+      ],
+      "until": "2026-11-13",
+      "warning": "",
+      "ext": "pdf",
+      "size": 251226,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210581",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "УСиЖКХ"
+        }
+      ],
+      "ref": "17"
+    },
+    {
+      "title": "ГНТ",
+      "kind": "Комиссии",
+      "department": "ГНТ",
+      "groups": [
+        "ИИПб-23-1",
+        "ИИПб-23-2",
+        "ИИПб-24-1",
+        "ИИПб-24-2",
+        "ИСТНб-24-1",
+        "РППб-24-1",
+        "СМАРТб-23-1",
+        "СМАРТб-24-1",
+        "СМАРТб-25-1",
+        "ИИПб-25-1",
+        "ИСПб-24-1",
+        "АСОиУб-24-1",
+        "АСОиУб-23-2",
+        "АСОиУб-25-1",
+        "НТм-25-1",
+        "ЦТм-25-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 60432,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210594",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ГНТ"
+        }
+      ],
+      "ref": "23"
+    },
+    {
+      "title": "ИМЦТ · 5 ноября",
+      "kind": "Комиссии",
+      "department": "",
+      "groups": [
+        "ИИПб-23-1",
+        "ИИПб-24-1",
+        "ИИПб-24-2",
+        "ИСТНб-25-1",
+        "РППб-24-1",
+        "СМАРТб-24-1",
+        "ИИПб-25-1",
+        "АСОиУб-24-1",
+        "АСОиУб-25-1",
+        "ПКТб-24-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 748022,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1210720",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ИМЦТ · 5 ноября"
+        }
+      ],
+      "ref": "27"
+    },
+    {
+      "title": "ЭАТ",
+      "kind": "Комиссии",
+      "department": "ЭАТ",
+      "groups": [
+        "СМАРТб-23",
+        "АСОиУб-24"
+      ],
+      "until": "2026-11-25",
+      "warning": "",
+      "ext": "pdf",
+      "size": 479686,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1211681",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ЭАТ"
+        }
+      ]
+    },
+    {
+      "title": "ИКТ и ИСТ",
+      "kind": "Комиссии",
+      "department": "ИКТ, ИСТ",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 1199771,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1211682",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "ИКТ и ИСТ"
+        }
+      ]
+    },
+    {
+      "title": "МК",
+      "kind": "Комиссии",
+      "department": "МК",
+      "groups": [
+        "ИСТНб-25-1",
+        "ИИПб-24-2",
+        "СМАРТб-24-1",
+        "ИИПб-25-1",
+        "АСОиУб-25-1",
+        "НТм-25-1",
+        "ЦТм-25-1"
+      ],
+      "until": "2026-11-30",
+      "warning": "",
+      "ext": "pdf",
+      "size": 37150,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1212066",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "МК"
+        }
+      ]
+    },
+    {
+      "title": "Комиссия по группе направлений",
+      "kind": "Комиссии",
+      "department": "",
+      "groups": [
+        "АСОиУб-23-1",
+        "АСОиУб-23-2",
+        "ИИПб-23-1",
+        "ИИПб-24-2",
+        "ИИПб-25-1",
+        "ИСПб-23-1",
+        "РППб-24-1",
+        "ЦТм-25-1",
+        "СМАРТб-24-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 400133,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1212590",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Комиссия по группе направлений"
+        }
+      ]
+    },
+    {
+      "title": "Математический анализ",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "ИИПб-24-2"
+      ],
+      "until": "2026-11-25",
+      "warning": "",
+      "ext": "pdf",
+      "size": 351099,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1214403",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математический анализ"
+        }
+      ]
+    },
+    {
+      "title": "Интеллектуальные системы и технологии",
+      "kind": "Комиссии",
+      "department": "ИСТ",
+      "groups": [
+        "ИИПб-23-1",
+        "СМАРТб-23-1",
+        "ИИПб-24-1",
+        "ИИПб-24-2",
+        "ИСТНб-24-1",
+        "СМАРТб-24-1",
+        "ИИПб-25-1",
+        "СМАРТм-25-1",
+        "ЦТм-25-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 425334,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1214630",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Интеллектуальные системы и технологии"
+        }
+      ]
+    },
+    {
+      "title": "Прикладные информационные технологии",
+      "kind": "Комиссии",
+      "department": "ИСТ",
+      "groups": [
+        "ИИПб-23-1",
+        "ИИПб-24-1",
+        "ИИПб-24-2",
+        "ИСТНб-24-1",
+        "СМАРТб-23-1",
+        "СМАРТб-24-1"
+      ],
+      "until": "2026-12-04",
+      "warning": "",
+      "ext": "pdf",
+      "size": 327650,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1216724",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Прикладные информационные технологии"
+        }
+      ]
+    },
+    {
+      "title": "Математика",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "ИИПб-24-2",
+        "СМАРТб-24-1",
+        "АСОиУб-24-1"
+      ],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 400472,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1216725",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математика"
+        }
+      ]
+    },
+    {
+      "title": "Объектно-ориентированное программирование",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "ИИПб-24-1"
+      ],
+      "until": "2026-12-07",
+      "warning": "",
+      "ext": "pdf",
+      "size": 308125,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1217775",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Объектно-ориентированное программирование"
+        }
+      ]
+    },
+    {
+      "title": "Научно-исследовательская работа",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "НТм-25-1",
+        "АСОиУб-23-1",
+        "АСОиУб-23-2"
+      ],
+      "until": "2026-12-07",
+      "warning": "",
+      "ext": "pdf",
+      "size": 355976,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1217778",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Научно-исследовательская работа"
+        }
+      ]
+    },
+    {
+      "title": "Математика и дискретная математика",
+      "kind": "Комиссии",
+      "department": "Математика",
+      "groups": [
+        "СМАРТб-24-1"
+      ],
+      "until": "2026-12-10",
+      "warning": "",
+      "ext": "pdf",
+      "size": 339933,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1217779",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Математика и дискретная математика"
+        }
+      ]
+    },
+    {
+      "title": "Технологическая практика",
+      "kind": "Комиссии",
+      "department": "ИСТ",
+      "groups": [
+        "ИИПб-23-1",
+        "ИИПб-24-2",
+        "ИСТНб-24-1"
+      ],
+      "until": "2026-12-07",
+      "warning": "В документе указана ИИПб-24-2. В подписи курса дополнительно упоминается ИИПб-24-1.",
+      "ext": "pdf",
+      "size": 298409,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1217780",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Технологическая практика"
+        }
+      ]
+    },
+    {
+      "title": "Объектно-ориентированное программирование",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "СМАРТб-24-1"
+      ],
+      "until": "2026-12-07",
+      "warning": "",
+      "ext": "pdf",
+      "size": 308407,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1218550",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Объектно-ориентированное программирование"
+        }
+      ]
+    },
+    {
+      "title": "Системы искусственного интеллекта",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "РППб-24-1"
+      ],
+      "until": "2026-12-14",
+      "warning": "",
+      "ext": "pdf",
+      "size": 309201,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1218551",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Системы искусственного интеллекта"
+        }
+      ]
+    },
+    {
+      "title": "Алгоритмы и структуры данных",
+      "kind": "Комиссии",
+      "department": "ИКТ",
+      "groups": [
+        "ИИПб-23-2"
+      ],
+      "until": "2026-12-11",
+      "warning": "В ЭдуКоне указана ИИПб-24-2, в самом распоряжении — ИИПб-23-2. Сверьте группу перед посещением.",
+      "ext": "pdf",
+      "size": 307892,
+      "sources": [
+        {
+          "group": "",
+          "url": "https://educon2.tyuiu.ru/mod/resource/view.php?id=1219304",
+          "label": "ЭдуКон · ИМЦТ",
+          "title": "Алгоритмы и структуры данных"
+        }
+      ]
+    },
+    {
+      "title": "Положение о стипендиальном обеспечении от 29.04.2026",
+      "kind": "Стипендии",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 909289,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899317",
+          "label": "ВК · СТРОИН",
+          "title": "Положение о стипендиальном обеспечении от 29.04.2026"
+        }
+      ]
+    },
+    {
+      "title": "Изменения в положении о стипендиях от 25.06.2026 · Учёба и наука",
+      "kind": "Стипендии",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 72289,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899330",
+          "label": "ВК · СТРОИН",
+          "title": "Изменения в положении о стипендиях от 25.06.2026 · Учёба и наука"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Пример заполнения по всем видам",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 26875,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899347",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Пример заполнения по всем видам"
+        }
+      ]
+    },
+    {
+      "title": "Презентация кейс-чемпионата по водоподготовке",
+      "kind": "Мероприятия",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 230881,
+      "sources": [
+        {
+          "group": "isou_tyuiu",
+          "url": "https://vk.ru/doc131485641_707126726",
+          "label": "ВК · ИСОУ",
+          "title": "Презентация кейс-чемпионата по водоподготовке"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Учебная деятельность",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 17366,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899395",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Учебная деятельность"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Общественная деятельность",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 17145,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899385",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Общественная деятельность"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Научно-исследовательская деятельность",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 17086,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899390",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Научно-исследовательская деятельность"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Спортивная деятельность",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 17070,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899362",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Спортивная деятельность"
+        }
+      ]
+    },
+    {
+      "title": "Представление на стипендию · Творческая деятельность",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 17092,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_707899370",
+          "label": "ВК · СТРОИН",
+          "title": "Представление на стипендию · Творческая деятельность"
+        }
+      ]
+    },
+    {
+      "title": "Регламент конкурса",
+      "kind": "Мероприятия",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 3351723,
+      "sources": [
+        {
+          "group": "stroin_tiu",
+          "url": "https://vk.ru/doc99647600_704574162",
+          "label": "ВК · СТРОИН",
+          "title": "Регламент конкурса"
+        }
+      ]
+    },
+    {
+      "title": "Образец заявления на материальную помощь",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 36048,
+      "sources": [
+        {
+          "group": "vsct_tiu",
+          "url": "https://vk.ru/doc20750056_705760520",
+          "label": "ВК · ИМЦТ",
+          "title": "Образец заявления на материальную помощь"
+        }
+      ]
+    },
+    {
+      "title": "Форма представления",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "docx",
+      "size": 14675,
+      "sources": [
+        {
+          "group": "mnokol",
+          "url": "https://vk.ru/doc135038569_704302940",
+          "label": "ВК · Многопрофильный колледж",
+          "title": "Форма представления"
+        }
+      ]
+    },
+    {
+      "title": "Положение о стипендиальном обеспечении 2026",
+      "kind": "Стипендии",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 516558,
+      "sources": [
+        {
+          "group": "mnokol",
+          "url": "https://vk.ru/doc135038569_703782149",
+          "label": "ВК · Многопрофильный колледж",
+          "title": "Положение о стипендиальном обеспечении 2026"
+        }
+      ]
+    },
+    {
+      "title": "Положение о стипендии Президентского фонда природы на 2026 год",
+      "kind": "Стипендии",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 253660,
+      "sources": [
+        {
+          "group": "isou_tyuiu",
+          "url": "https://vk.ru/doc135312481_707448206",
+          "label": "ВК · ИСОУ",
+          "title": "Положение о стипендии Президентского фонда природы на 2026 год"
+        },
+        {
+          "group": "tiu_neftegaz",
+          "url": "https://vk.ru/doc421445537_703315713",
+          "label": "ВК · Нефтегаз",
+          "title": "Положение о стипендии Президентского фонда природы на 2026 год"
+        }
+      ]
+    },
+    {
+      "title": "Положение конкурса «Студент года 2026» · Проект",
+      "kind": "Мероприятия",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 787270,
+      "sources": [
+        {
+          "group": "tiu_neftegaz",
+          "url": "https://vk.ru/doc257151504_711465031",
+          "label": "ВК · Нефтегаз",
+          "title": "Положение конкурса «Студент года 2026» · Проект"
+        },
+        {
+          "group": "industrial_u",
+          "url": "https://vk.ru/doc197441207_706455145",
+          "label": "ВК · ТИУ",
+          "title": "Положение конкурса «Студент года 2026» · Проект"
+        }
+      ]
+    },
+    {
+      "title": "Согласие на обработку и передачу персональных данных · Профсоюз",
+      "kind": "Заявления и образцы",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "rtf",
+      "size": 57459,
+      "sources": [
+        {
+          "group": "tiu_neftegaz",
+          "url": "https://vk.ru/doc421445537_703143584",
+          "label": "ВК · Нефтегаз",
+          "title": "Согласие на обработку и передачу персональных данных · Профсоюз"
+        }
+      ]
+    },
+    {
+      "title": "Положение о стипендиальном обеспечении от 29.04.2026",
+      "kind": "Стипендии",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "doc",
+      "size": 1154048,
+      "sources": [
+        {
+          "group": "tiu_neftegaz",
+          "url": "https://vk.ru/doc421445537_702135941",
+          "label": "ВК · Нефтегаз",
+          "title": "Положение о стипендиальном обеспечении от 29.04.2026"
+        }
+      ]
+    },
+    {
+      "title": "ТИУ · Санкт-Петербург",
+      "kind": "Другое",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 4481002,
+      "sources": [
+        {
+          "group": "abiturient_tyuiu",
+          "url": "https://vk.ru/doc39001945_703314095",
+          "label": "ВК · Абитуриент ТИУ",
+          "title": "ТИУ · Санкт-Петербург"
+        }
+      ]
+    },
+    {
+      "title": "ТИУ · Тур в Санкт-Петербург",
+      "kind": "Другое",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 4196996,
+      "sources": [
+        {
+          "group": "abiturient_tyuiu",
+          "url": "https://vk.ru/doc39001945_702567986",
+          "label": "ВК · Абитуриент ТИУ",
+          "title": "ТИУ · Тур в Санкт-Петербург"
+        }
+      ]
+    },
+    {
+      "title": "Информационное письмо «ТехЛидер»",
+      "kind": "Другое",
+      "department": "",
+      "groups": [],
+      "until": "",
+      "warning": "",
+      "ext": "pdf",
+      "size": 869365,
+      "sources": [
+        {
+          "group": "abiturient_tyuiu",
+          "url": "https://vk.ru/doc39001945_695787712",
+          "label": "ВК · Абитуриент ТИУ",
+          "title": "Информационное письмо «ТехЛидер»"
+        }
+      ]
+    }
+  ],
+  "vk": {
+    "industrial_u": "ТИУ",
+    "isou_tyuiu": "ИСОУ",
+    "mnokol": "Многопрофильный колледж",
+    "abiturient_tyuiu": "Абитуриент ТИУ",
+    "iot_tyuiu": "ИОТ",
+    "vsct_tiu": "ИМЦТ",
+    "tiu_neftegaz": "Нефтегаз",
+    "stroin_tiu": "СТРОИН"
+  }
+}
