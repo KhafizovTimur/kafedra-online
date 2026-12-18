@@ -20,9 +20,18 @@ jobs:
         run: |
           python3 -m unittest discover -s tests
           gzip -dc data/schedule.sqlite3.gz > data/schedule.sqlite3
-          python3 -m timetable.export_pages "$RUNNER_TEMP/site/schedule"
-      - name: Добавить главную страницу и макеты
-        run: cp -R .nojekyll index.html app.js style.css assets evidence "$RUNNER_TEMP/site/"
+          python3 -m timetable.export_pages "$RUNNER_TEMP/site"
+      - name: Добавить архив макетов и проверить структуру сайта
+        run: |
+          site="$RUNNER_TEMP/site"
+          mkdir "$site/mockups"
+          cp -R index.html app.js style.css assets "$site/mockups/"
+          cp -R .nojekyll evidence "$site/"
+          test -s "$site/index.html"
+          test -s "$site/documents/index.json"
+          test -s "$site/catalog.json"
+          test -s "$site/mockups/index.html"
+          test ! -e "$site/private-documents"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site

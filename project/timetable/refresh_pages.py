@@ -13,7 +13,7 @@ from tempfile import TemporaryDirectory
 from .importer import load_snapshot
 from .source import CACHE, download
 
-REPOSITORY = "https://github.com/KhafizovTimur/prepodnavigator-mockups.git"
+REPOSITORY = "https://github.com/KhafizovTimur/kafedra-online.git"
 DATA_FILE = Path("project/data/schedule.sqlite3.gz")
 
 
