@@ -16,6 +16,7 @@ FORMS = {"full_time": "Очная форма", "part_time": "Заочная фо
 TYUMEN = timezone(timedelta(hours=5))
 DETAILS = json.loads((ROOT / "data" / "teacher-details.json").read_text(encoding="utf-8"))
 RETAKES = json.loads((ROOT / "data" / "retakes.json").read_text(encoding="utf-8"))
+TEACHER_PHOTOS = json.loads((ROOT / "data" / "teacher-photos.json").read_text(encoding="utf-8")).get("items", {})
 RETAKE_COURSE = "https://educon2.tyuiu.ru/course/view.php?id=24502"
 DEPARTMENTS = {
     (search_key(row["name"]), row["institute"]): row for row in DETAILS["departments"]
@@ -38,6 +39,18 @@ def initials(name):
     return escape("".join(part[0].upper() for part in name.split()[:2]))
 
 
+def teacher_photo(teacher):
+    return TEACHER_PHOTOS.get(search_key(teacher["name"]))
+
+
+def teacher_avatar(teacher):
+    photo = teacher_photo(teacher)
+    if photo:
+        return f'''<img class="teacher-avatar" src="{escape(photo["photo"], quote=True)}"
+          alt="Фото {escape(teacher["name"], quote=True)}" loading="lazy" referrerpolicy="no-referrer">'''
+    return f'<span class="initials" aria-hidden="true">{initials(teacher["name"])}</span>'
+
+
 def empty(title, message):
     return f'<div class="empty-state"><h3>{escape(title)}</h3><p>{escape(message)}</p></div>'
 
@@ -52,7 +65,7 @@ def teacher_row(teacher, subjects, query, mode, page):
     if len(subjects) > 2:
         subject_line += f" и ещё {len(subjects) - 2}"
     return f'''<li><a class="teacher-row" href="{href}">
-      <span class="initials" aria-hidden="true">{initials(teacher['name'])}</span>
+      {teacher_avatar(teacher)}
       <span class="teacher-info"><strong>{escape(teacher['name'])}</strong>
       <span class="muted">{escape(affiliation(teacher) or 'Кафедра не указана')}</span>
       <span class="subject">{escape(subject_line)}</span></span>
@@ -296,8 +309,10 @@ def teacher_view(teacher, lessons, weeks, period, query, mode, page, updated, *,
     return layout(teacher["name"], f'''
       <div class="container teacher-page" data-teacher-id="{teacher['id']}">
         <a class="back-link" href="{back}">← К поиску преподавателя</a>
-        <div class="teacher-heading"><span class="initials" aria-hidden="true">{initials(teacher['name'])}</span>
-          <div><h1>{escape(teacher['name'])}</h1><p class="lead">{escape(affiliation(teacher))}</p></div>
+        <div class="teacher-heading">{teacher_avatar(teacher)}
+          <div><h1>{escape(teacher['name'])}</h1><p class="lead">{escape(affiliation(teacher))}</p>
+          {f'<small class="photo-source">Фото: <a href="{escape(teacher_photo(teacher)["source"], quote=True)}">официальный сайт ТИУ ↗</a></small>' if teacher_photo(teacher) else ''}
+          </div>
         </div>
         <div class="teacher-actions" hidden>
           <button class="btn" type="button" data-favorite-toggle aria-pressed="false">В избранное</button>

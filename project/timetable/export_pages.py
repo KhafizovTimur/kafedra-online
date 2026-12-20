@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .database import PAGE_SIZE, connect
 from .source import ROOT
-from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, teacher_view
+from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, teacher_photo, teacher_view
 
 
 def catalog_data(db, teachers):
@@ -19,6 +19,10 @@ def catalog_data(db, teachers):
         teacher_id = teacher["id"]
         entry = {"id": teacher_id, "name": teacher["name"], "affiliation": affiliation(teacher),
                  "subjects": subjects[teacher_id]}
+        photo = teacher_photo(teacher)
+        if photo:
+            entry["photo"] = photo["photo"]
+            entry["photoSource"] = photo["source"]
         retakes = RETAKES["teachers"].get(str(teacher_id), {})
         if retakes.get("name") == teacher["name"]:
             entry["sessions"] = [

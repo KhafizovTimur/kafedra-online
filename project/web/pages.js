@@ -20,7 +20,14 @@ function teacherRow(teacher, info, caption, url, lead = "") {
   const item = element("li");
   const link = element("a", "teacher-row");
   link.href = url;
-  if (!lead) {
+  if (teacher.photo) {
+    const photo = element("img", "teacher-avatar");
+    photo.src = teacher.photo;
+    photo.alt = "Фото " + teacher.name;
+    photo.loading = "lazy";
+    photo.referrerPolicy = "no-referrer";
+    link.append(photo);
+  } else {
     const letters = teacher.name.split(/\s+/).slice(0, 2).map(word => word[0]).join("");
     const initials = element("span", "initials", letters);
     initials.setAttribute("aria-hidden", "true");
