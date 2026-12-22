@@ -121,9 +121,12 @@ def search_view(query, mode, teachers, subjects, total, page, pages, *, static=F
           <label>Институт<select id="filter-institute"><option value="">Все институты</option></select></label>
           <label>Кафедра<select id="filter-department"><option value="">Все кафедры</option></select></label>
           <label>Корпус<select id="filter-building"><option value="">Все корпуса</option></select></label>
+          <label>Кабинет<select id="filter-room"><option value="">Все кабинеты</option></select></label>
+          <label>День<select id="filter-day"><option value="">Любой день</option></select></label>
           <button class="btn" id="filter-reset" type="button">Сбросить фильтры</button>
         </div>
         <p class="data-meta"><span class="data-status" data-updated="{escape(updated)}">Данные обновлены {escape(data_stamp(updated))}</span><span class="data-badge">Открытые данные ТИУ</span></p>
+        <section class="room-availability" id="room-availability" aria-live="polite" hidden></section>
         <a class="retakes-entry" href="?view=retakes#results-title">Ближайшие пересдачи <span aria-hidden="true">›</span></a>
         <section class="favorites" aria-labelledby="favorites-title" data-favorites data-card-pattern="{root}teacher/ID{'/' if static else ''}" hidden>
           <h2 id="favorites-title">Избранные преподаватели</h2>

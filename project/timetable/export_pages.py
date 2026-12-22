@@ -13,16 +13,29 @@ from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, st
 def catalog_data(db, teachers, updated=""):
     subjects = defaultdict(list)
     buildings = defaultdict(set)
+    rooms = defaultdict(set)
+    days = defaultdict(set)
+    room_schedule = defaultdict(lambda: defaultdict(list))
     for row in db.execute("SELECT teacher_id, MIN(subject) FROM lessons GROUP BY teacher_id, subject_key ORDER BY subject_key"):
         subjects[row[0]].append(row[1])
     for row in db.execute("SELECT DISTINCT teacher_id, building FROM lessons WHERE building <> '' ORDER BY building"):
         buildings[row[0]].add(row[1])
+    teacher_names = {teacher["id"]: teacher["name"] for teacher in teachers}
+    for row in db.execute("""SELECT DISTINCT teacher_id, day, starts, ends, room, building, subject
+        FROM lessons WHERE room <> '' ORDER BY building, room, day, starts"""):
+        room = f"{row['building']} · Каб. {row['room']}" if row["building"] else f"Каб. {row['room']}"
+        rooms[row["teacher_id"]].add(room)
+        days[row["teacher_id"]].add(str(row["day"]))
+        room_schedule[room][str(row["day"])].append({
+            "teacherId": row["teacher_id"], "teacher": teacher_names.get(row["teacher_id"], ""),
+            "subject": row["subject"], "from": row["starts"], "until": row["ends"]})
     records = []
     for teacher in teachers:
         teacher_id = teacher["id"]
         entry = {"id": teacher_id, "name": teacher["name"], "affiliation": affiliation(teacher),
                  "department": teacher["department"], "institute": teacher["institute"],
-                 "subjects": subjects[teacher_id], "buildings": sorted(buildings[teacher_id])}
+                 "subjects": subjects[teacher_id], "buildings": sorted(buildings[teacher_id]),
+                 "rooms": sorted(rooms[teacher_id]), "days": sorted(days[teacher_id])}
         photo = teacher_photo(teacher)
         if photo:
             entry["photo"] = photo["photo"]
@@ -34,7 +47,8 @@ def catalog_data(db, teachers, updated=""):
                 for row in [*retakes["weekly"], *retakes["commissions"]]
             ]
         records.append(entry)
-    return {"updated": updated, "pageSize": PAGE_SIZE, "teachers": records}
+    return {"updated": updated, "pageSize": PAGE_SIZE, "teachers": records,
+            "roomSchedule": {room: dict(day_rows) for room, day_rows in room_schedule.items()}}
 
 
 def public_documents(teachers):

@@ -65,8 +65,11 @@ async function initCatalog(results) {
   const filterSelects = {
     institute: document.querySelector("#filter-institute"),
     department: document.querySelector("#filter-department"),
-    building: document.querySelector("#filter-building")
+    building: document.querySelector("#filter-building"),
+    room: document.querySelector("#filter-room"),
+    day: document.querySelector("#filter-day")
   };
+  const roomAvailability = document.querySelector("#room-availability");
   const params = new URLSearchParams(location.search);
   let retakes = params.get("view") === "retakes";
   let page = Math.max(1, Math.trunc(Number(params.get("page"))) || 1);
@@ -74,10 +77,14 @@ async function initCatalog(results) {
   input.value = (params.get("q") || "").slice(0,120);
   const filters = Object.fromEntries(Object.keys(filterSelects).map(key => [key, params.get(key) || ""]));
   const key = value => value.trim().toLowerCase().replaceAll("ё", "е");
+  let roomSchedule = {};
+  const dayNames = ["", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"];
   const cardUrl = teacher => navigationUrl("teacher/" + teacher.id + "/", page, input.value.trim(), retakes, filters);
 
   function filterValues(teacher, field) {
     if (field === "building") return teacher.buildings || [];
+    if (field === "room") return teacher.rooms || [];
+    if (field === "day") return teacher.days || [];
     return [teacher[field] || ""];
   }
 
@@ -87,8 +94,9 @@ async function initCatalog(results) {
       const current = filters[field];
       const values = [...new Set(teachers.flatMap(teacher => filterValues(teacher, field)).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, "ru"));
-      select.replaceChildren(new Option(field === "institute" ? "Все институты" : field === "department" ? "Все кафедры" : "Все корпуса", ""));
-      for (const value of values) select.add(new Option(value, value));
+      const emptyLabels = {institute: "Все институты", department: "Все кафедры", building: "Все корпуса", room: "Все кабинеты", day: "Любой день"};
+      select.replaceChildren(new Option(emptyLabels[field], ""));
+      for (const value of values) select.add(new Option(field === "day" ? dayNames[Number(value)] : value, value));
       select.value = values.includes(current) ? current : "";
       filters[field] = select.value;
       select.addEventListener("change", () => {
@@ -118,6 +126,54 @@ async function initCatalog(results) {
       option.value = values[index];
       return option;
     }));
+  }
+
+  function toMinutes(value) {
+    const parts = String(value || "").split(":").map(Number);
+    return Number.isFinite(parts[0]) && Number.isFinite(parts[1]) ? parts[0] * 60 + parts[1] : 0;
+  }
+
+  function shortClock(value) {
+    return String(value || "").slice(0, 5);
+  }
+
+  function clockRange(from, until) {
+    const format = value => String(Math.floor(value / 60)).padStart(2, "0") + ":" + String(value % 60).padStart(2, "0");
+    return format(from) + "–" + format(until);
+  }
+
+  function renderRoomAvailability() {
+    if (!roomAvailability) return;
+    if (retakes || !filters.room) {
+      roomAvailability.hidden = true;
+      roomAvailability.replaceChildren();
+      return;
+    }
+    roomAvailability.hidden = false;
+    const day = filters.day || "1";
+    const entries = [...(roomSchedule[filters.room]?.[day] || [])].sort((a, b) => toMinutes(a.from) - toMinutes(b.from));
+    const list = element("ul", "room-slots");
+    for (const row of entries) {
+      const item = element("li");
+      item.append(element("strong", "", shortClock(row.from) + "–" + shortClock(row.until)),
+        element("span", "", row.teacher + " · " + row.subject));
+      list.append(item);
+    }
+    const occupied = entries.map(row => [toMinutes(row.from), toMinutes(row.until)]).sort((a, b) => a[0] - b[0]);
+    const free = [];
+    let cursor = 8 * 60;
+    for (const range of occupied) {
+      if (range[0] > cursor) free.push([cursor, range[0]]);
+      cursor = Math.max(cursor, range[1]);
+    }
+    if (cursor < 21 * 60) free.push([cursor, 21 * 60]);
+    const freeText = free.length ? free.map(range => clockRange(range[0], range[1])).join(", ") : "свободных промежутков не найдено";
+    const freeBox = element("p", "room-free");
+    freeBox.append(element("strong", "", "Свободно в " + dayNames[Number(day)] + ": "), document.createTextNode(freeText));
+    const title = element("h2", "", "Кабинет " + filters.room);
+    const note = element("p", "muted", "Занятое время и свободные промежутки по расписанию ТИУ.");
+    const empty = element("p", "empty-state", "Занятий в этом кабинете на выбранный день нет.");
+    roomAvailability.replaceChildren(title, note, entries.length ? list : empty, freeBox);
   }
 
   function paginate(rows, draw, emptyBox) {
@@ -191,6 +247,7 @@ async function initCatalog(results) {
     entry.textContent = retakes ? "← К каталогу преподавателей" : "Ближайшие пересдачи ›";
     entry.href = retakes ? home : new URL("?view=retakes#results-title", home);
     if (filtersPanel) filtersPanel.hidden = retakes;
+    renderRoomAvailability();
     title.textContent = retakes ? "Ближайшие пересдачи" : input.value.trim() ? "Результаты поиска" : "Каталог преподавателей";
     if (!teachers) return;
     if (retakes) { showSessions(); return; }
@@ -203,6 +260,8 @@ async function initCatalog(results) {
       if (filters.institute && teacher.institute !== filters.institute) continue;
       if (filters.department && teacher.department !== filters.department) continue;
       if (filters.building && !(teacher.buildings || []).includes(filters.building)) continue;
+      if (filters.room && !(teacher.rooms || []).includes(filters.room)) continue;
+      if (filters.day && !(teacher.days || []).includes(filters.day)) continue;
       const subjects = words.length ? teacher.subjects.filter(matches) : [];
       if (matches(teacher.name) || subjects.length) found.push({teacher, subjects: subjects.length ? subjects : teacher.subjects});
     }
@@ -228,7 +287,8 @@ async function initCatalog(results) {
   try {
     const response = await fetch(new URL("catalog.json",home));
     if (!response.ok) throw Error("catalog");
-    ({teachers, pageSize} = await response.json());
+    const catalog = await response.json();
+    ({teachers, pageSize, roomSchedule = {}} = catalog);
     fillFilters();
     fillSuggestions();
     render();
