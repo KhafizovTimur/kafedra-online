@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .database import PAGE_SIZE, connect
 from .source import ROOT
-from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, teacher_photo, teacher_view
+from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, status_view, teacher_photo, teacher_view
 
 
 def catalog_data(db, teachers, updated=""):
@@ -92,6 +92,10 @@ def export(destination):
     (documents / "index.html").write_text(page, encoding="utf-8")
     (documents / "index.json").write_text(json.dumps(public_documents(teachers),
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    status = destination / "status"
+    status.mkdir()
+    (status / "index.html").write_text(status_view(
+        len(teachers), sum(bool(teacher_photo(teacher)) for teacher in teachers), updated), encoding="utf-8")
     weeks = sorted(weeks)
     for teacher in teachers:
         periods = schedules[teacher["id"]]

@@ -379,3 +379,22 @@ def teacher_view(teacher, lessons, weeks, period, query, mode, page, updated, *,
 
 def message_view(title, text):
     return layout(title, f'<div class="container message"><h1>{escape(title)}</h1><p>{escape(text)}</p><a href="/" class="btn">К поиску</a></div>')
+
+
+def status_view(teacher_count, photo_count, updated, root="../"):
+    return LAYOUT.substitute(
+        title="О данных", source=SOURCE, root=root,
+        library=f'<a class="doc-link" href="{root}">К расписанию</a>',
+        content=f'''<section class="container status-page">
+          <h1>О данных</h1>
+          <p class="lead">Здесь указано, откуда взяты сведения и когда они обновлялись.</p>
+          <div class="status-grid">
+            <section class="side-panel"><h2>Расписание</h2><strong>{teacher_count}</strong><p class="muted">карточек преподавателей</p><p class="side-note">Данные обновлены {escape(data_stamp(updated))}</p></section>
+            <section class="side-panel"><h2>Фотографии</h2><strong>{photo_count}</strong><p class="muted">подтверждённых фото</p><p class="side-note">Источник — официальные страницы ТИУ</p></section>
+          </div>
+          <section class="side-panel status-sources"><h2>Источники</h2><ul>
+            <li><a href="{SOURCE}">Расписание ТИУ ↗</a></li>
+            <li><a href="https://www.tyuiu.ru/obrazovanie/instituty">Страницы кафедр ТИУ ↗</a></li>
+            <li><a href="https://www.tyuiu.ru/sveden/employees/">Реестр педагогических работников ТИУ ↗</a></li>
+          </ul><p class="muted">Если на официальной странице нет подтверждённого фото, в карточке показываются инициалы.</p></section>
+        </section>''', script='')

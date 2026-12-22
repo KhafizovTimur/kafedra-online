@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 from .database import connect, search, subjects_for
 from .export_pages import catalog_data
 from .source import ROOT
-from .views import PARITIES, TYUMEN, default_period, message_view, search_view, teacher_view
+from .views import PARITIES, TYUMEN, default_period, message_view, search_view, status_view, teacher_photo, teacher_view
 
 ASSETS = ROOT / "web" / "assets"
 TEACHER_PATH = re.compile(r"/teacher/([0-9]{1,12})/?")
@@ -72,6 +72,13 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(HTTPStatus.OK, (ROOT / "web/pages.js").read_bytes(), "text/javascript; charset=utf-8")
             return
         teacher = TEACHER_PATH.fullmatch(request.path)
+        if request.path == "/status/":
+            with closing(connect()) as db, db:
+                teachers = db.execute("SELECT * FROM teachers ORDER BY name_key, id").fetchall()
+                updated = db.execute("SELECT value FROM metadata WHERE key = 'downloaded_at'").fetchone()[0]
+            html = status_view(len(teachers), sum(bool(teacher_photo(teacher)) for teacher in teachers), updated)
+            self.respond(HTTPStatus.OK, html.encode("utf-8"), "text/html; charset=utf-8")
+            return
         if request.path in ("/", "/catalog.json") or teacher:
             query = params.get("q", [""])[0][:120].strip()
             mode = "all"

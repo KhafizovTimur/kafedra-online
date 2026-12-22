@@ -225,6 +225,12 @@ h3 { font-size: 1rem; }
 .side-panel details li + li { margin-top: 8px; }
 .side-note { border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); }
 .app-footer { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 16px; padding-block: 15px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+.footer-links { display: inline-flex; flex-wrap: wrap; gap: 8px 16px; }
+.status-page { padding-block: 30px 44px; }
+.status-page .lead { margin-top: 8px; }
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block: 22px; }
+.status-grid strong { display: block; color: var(--blue); font-size: 1.8rem; line-height: 1.2; }
+.status-sources ul { margin-bottom: 12px; }
 .message p { margin-block: 10px 18px; }
 
 @keyframes show-content {
@@ -279,5 +285,6 @@ h3 { font-size: 1rem; }
   .search-filters .btn { width: 100%; }
   .lesson summary { grid-template-columns: 1fr auto 14px; grid-template-areas: "time room arrow" "subject subject arrow" "location location arrow"; gap: 4px 8px; }
   .app-footer { flex-direction: column; }
+  .status-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .doc-link {display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:.93rem;text-decoration:none}.doc-link:hover{text-decoration:underline}@media(max-width:520px){.header-inner .doc-link{font-size:.82rem}.header-inner{gap:4px 10px}.header-inner .brand img{width:93px}.header-inner .brand-name{font-size:.95rem}}
