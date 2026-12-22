@@ -81,7 +81,19 @@ def pagination(query, mode, page, pages):
     return f'<nav class="pagination" aria-label="Страницы результатов">{previous}<span>Страница {page} из {pages}</span>{following}</nav>'
 
 
-def search_view(query, mode, teachers, subjects, total, page, pages, *, static=False, retake_index=False):
+def data_stamp(updated):
+    if not updated:
+        return "дата обновления не указана"
+    try:
+        value = datetime.fromisoformat(updated)
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.astimezone(TYUMEN).strftime("%d.%m.%Y, %H:%M")
+    except ValueError:
+        return str(updated)
+
+
+def search_view(query, mode, teachers, subjects, total, page, pages, *, static=False, retake_index=False, updated=""):
     root = "./" if static else "/"
     if retake_index:
         results = '<p>Загружаем графики приёма…</p><noscript>Включите JavaScript, чтобы посмотреть ближайшие пересдачи.</noscript>'
@@ -100,10 +112,18 @@ def search_view(query, mode, teachers, subjects, total, page, pages, *, static=F
         <form class="search-form" action="{root}" method="get" role="search">
           <div class="search-box"><div class="search-input-wrap"><span class="search-icon" aria-hidden="true"></span>
             <label for="query" class="visually-hidden">Фамилия или название предмета</label>
-            <input type="search" id="query" name="q" value="{escape(query)}" maxlength="120" autocomplete="off" aria-describedby="search-hint" placeholder="Фамилия или предмет">
+            <input type="search" id="query" name="q" value="{escape(query)}" maxlength="120" autocomplete="off" list="search-suggestions" aria-describedby="search-hint" placeholder="Фамилия или предмет">
           </div><button class="btn btn-primary" type="submit">Найти <span aria-hidden="true">→</span></button></div>
           <p id="search-hint" class="muted">Например, <a href="{url(root, q='Конев')}">Конев</a> или <a href="{url(root, q='Математика')}">Математика</a>.</p>
         </form>
+        <datalist id="search-suggestions"></datalist>
+        <div class="search-filters" id="search-filters" aria-label="Фильтры каталога">
+          <label>Институт<select id="filter-institute"><option value="">Все институты</option></select></label>
+          <label>Кафедра<select id="filter-department"><option value="">Все кафедры</option></select></label>
+          <label>Корпус<select id="filter-building"><option value="">Все корпуса</option></select></label>
+          <button class="btn" id="filter-reset" type="button">Сбросить фильтры</button>
+        </div>
+        <p class="data-meta"><span class="data-status" data-updated="{escape(updated)}">Данные обновлены {escape(data_stamp(updated))}</span><span class="data-badge">Открытые данные ТИУ</span></p>
         <a class="retakes-entry" href="?view=retakes#results-title">Ближайшие пересдачи <span aria-hidden="true">›</span></a>
         <section class="favorites" aria-labelledby="favorites-title" data-favorites data-card-pattern="{root}teacher/ID{'/' if static else ''}" hidden>
           <h2 id="favorites-title">Избранные преподаватели</h2>
@@ -145,13 +165,14 @@ def lesson_view(lesson):
     if room and lesson["building"]:
         room = f"Каб. {room}"
     location = " · ".join(filter(None, (lesson["building"], lesson["address"])))
+    copy_value = room or "Кабинет не указан"
     return f'''<li><details class="lesson"><summary>
       <span class="time">{lesson['starts']}–{lesson['ends']}</span>
       <span class="lesson-room">{escape(room or "Кабинет не указан")}</span>
       <span class="lesson-subject">{escape(lesson["subject"])}</span>
       <span class="lesson-place">{escape(location)}</span>
       <span class="lesson-arrow" aria-hidden="true">›</span></summary>
-      <p>{escape(details or "Вид занятия и группа не указаны.")}</p></details></li>'''
+      <p>{escape(details or "Вид занятия и группа не указаны.")} <button class="copy-room" type="button" data-copy-room="{escape(copy_value, quote=True)}">Скопировать кабинет</button></p></details></li>'''
 
 
 def day_view(lessons):
@@ -324,6 +345,7 @@ def teacher_view(teacher, lessons, weeks, period, query, mode, page, updated, *,
           <div>
           <section aria-labelledby="schedule-title">
             <p class="week-panel"><strong id="next-retake"></strong> <a href="#retakes">К графику пересдач ↓</a></p>
+            <div id="today-summary" class="today-summary week-panel" aria-live="polite"></div>
             <div class="week-panel"><h2 id="schedule-title">Расписание занятий</h2>
               <form class="week-form" action="{action}" method="get">
                 <input type="hidden" name="q" value="{escape(query)}"><input type="hidden" name="by" value="{mode}">

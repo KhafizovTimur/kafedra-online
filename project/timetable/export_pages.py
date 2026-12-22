@@ -10,15 +10,19 @@ from .source import ROOT
 from .views import LAYOUT, RETAKES, affiliation, default_period, search_view, teacher_photo, teacher_view
 
 
-def catalog_data(db, teachers):
+def catalog_data(db, teachers, updated=""):
     subjects = defaultdict(list)
+    buildings = defaultdict(set)
     for row in db.execute("SELECT teacher_id, MIN(subject) FROM lessons GROUP BY teacher_id, subject_key ORDER BY subject_key"):
         subjects[row[0]].append(row[1])
+    for row in db.execute("SELECT DISTINCT teacher_id, building FROM lessons WHERE building <> '' ORDER BY building"):
+        buildings[row[0]].add(row[1])
     records = []
     for teacher in teachers:
         teacher_id = teacher["id"]
         entry = {"id": teacher_id, "name": teacher["name"], "affiliation": affiliation(teacher),
-                 "subjects": subjects[teacher_id]}
+                 "department": teacher["department"], "institute": teacher["institute"],
+                 "subjects": subjects[teacher_id], "buildings": sorted(buildings[teacher_id])}
         photo = teacher_photo(teacher)
         if photo:
             entry["photo"] = photo["photo"]
@@ -30,7 +34,7 @@ def catalog_data(db, teachers):
                 for row in [*retakes["weekly"], *retakes["commissions"]]
             ]
         records.append(entry)
-    return {"pageSize": PAGE_SIZE, "teachers": records}
+    return {"updated": updated, "pageSize": PAGE_SIZE, "teachers": records}
 
 
 def public_documents(teachers):
@@ -66,7 +70,7 @@ def export(destination):
             if row["date"]:
                 weeks.add(row["period"])
 
-        catalog = catalog_data(db, teachers)
+        catalog = catalog_data(db, teachers, updated)
 
     if not teachers or not schedules:
         raise ValueError("Сначала загрузите расписание в базу")
@@ -75,7 +79,7 @@ def export(destination):
     web = ROOT / "web"
     shutil.copytree(web / "assets", destination / "assets")
     shutil.copyfile(web / "pages.js", destination / "pages.js")
-    (destination / "index.html").write_text(search_view("", "name", [], {}, 0, 1, 1, static=True), encoding="utf-8")
+    (destination / "index.html").write_text(search_view("", "name", [], {}, 0, 1, 1, static=True, updated=updated), encoding="utf-8")
     (destination / "catalog.json").write_text(json.dumps(catalog, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # No private files, original scans or OCR dumps in the Pages export.
     documents = destination / "documents"

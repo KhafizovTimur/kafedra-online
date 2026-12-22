@@ -1,4 +1,17 @@
 (() => {
+  document.addEventListener("click", async event => {
+    const button = event.target.closest("[data-copy-room]");
+    if (!button) return;
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyRoom);
+      button.textContent = "Скопировано";
+    } catch {
+      button.textContent = "Не удалось скопировать";
+    }
+    window.setTimeout(() => { button.textContent = original; }, 1800);
+  });
+
   const card = document.querySelector("[data-teacher-id]");
   const favorites = document.querySelector("[data-favorites]");
   if (!card && !favorites) return;

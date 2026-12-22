@@ -81,18 +81,21 @@ class Handler(BaseHTTPRequestHandler):
                     db.execute("BEGIN")
                     if request.path == "/catalog.json":
                         teachers = db.execute("SELECT * FROM teachers ORDER BY name_key, id").fetchall()
-                        payload = json.dumps(catalog_data(db, teachers), ensure_ascii=False).encode("utf-8")
+                        updated = db.execute("SELECT value FROM metadata WHERE key = 'downloaded_at'").fetchone()[0]
+                        payload = json.dumps(catalog_data(db, teachers, updated), ensure_ascii=False).encode("utf-8")
                         self.respond(HTTPStatus.OK, payload, "application/json; charset=utf-8")
                         return
                     if teacher:
                         status, html = teacher_page(db, int(teacher[1]), params.get("period", [""])[0], query, mode, page)
                     elif params.get("view") == ["retakes"]:
-                        status, html = HTTPStatus.OK, search_view("", mode, [], {}, 0, 1, 1, retake_index=True)
+                        updated = db.execute("SELECT value FROM metadata WHERE key = 'downloaded_at'").fetchone()[0]
+                        status, html = HTTPStatus.OK, search_view("", mode, [], {}, 0, 1, 1, retake_index=True, updated=updated)
                     else:
                         teachers, total, page, pages = search(db, query, mode, page)
                         subjects = subjects_for(db, teachers, query if mode == "subject" else "")
+                        updated = db.execute("SELECT value FROM metadata WHERE key = 'downloaded_at'").fetchone()[0]
                         status = HTTPStatus.OK
-                        html = search_view(query, mode, teachers, subjects, total, page, pages)
+                        html = search_view(query, mode, teachers, subjects, total, page, pages, updated=updated)
             except sqlite3.Error as error:
                 self.log_error("Ошибка чтения базы расписания: %s", error)
                 status = HTTPStatus.SERVICE_UNAVAILABLE

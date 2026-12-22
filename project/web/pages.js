@@ -8,11 +8,12 @@ function element(tag, className, text) {
 }
 
 const home = document.querySelector(".brand").href;
-function navigationUrl(path, pageNumber, query, retakes) {
+function navigationUrl(path, pageNumber, query, retakes, filters = {}) {
   const url = new URL(path, home);
   if (query) url.searchParams.set("q", query);
   if (pageNumber > 1) url.searchParams.set("page", pageNumber);
   if (retakes) url.searchParams.set("view", "retakes");
+  for (const [key, value] of Object.entries(filters)) if (value) url.searchParams.set(key, value);
   return url;
 }
 
@@ -59,13 +60,65 @@ async function initCatalog(results) {
   const total = document.querySelector("#results-total");
   const extra = document.querySelector("#parity-sessions");
   const entry = document.querySelector(".retakes-entry");
+  const filtersPanel = document.querySelector("#search-filters");
+  const filterReset = document.querySelector("#filter-reset");
+  const filterSelects = {
+    institute: document.querySelector("#filter-institute"),
+    department: document.querySelector("#filter-department"),
+    building: document.querySelector("#filter-building")
+  };
   const params = new URLSearchParams(location.search);
   let retakes = params.get("view") === "retakes";
   let page = Math.max(1, Math.trunc(Number(params.get("page"))) || 1);
   let teachers, pageSize;
   input.value = (params.get("q") || "").slice(0,120);
+  const filters = Object.fromEntries(Object.keys(filterSelects).map(key => [key, params.get(key) || ""]));
   const key = value => value.trim().toLowerCase().replaceAll("ё", "е");
-  const cardUrl = teacher => navigationUrl("teacher/" + teacher.id + "/", page, input.value.trim(), retakes);
+  const cardUrl = teacher => navigationUrl("teacher/" + teacher.id + "/", page, input.value.trim(), retakes, filters);
+
+  function filterValues(teacher, field) {
+    if (field === "building") return teacher.buildings || [];
+    return [teacher[field] || ""];
+  }
+
+  function fillFilters() {
+    for (const [field, select] of Object.entries(filterSelects)) {
+      if (!select) continue;
+      const current = filters[field];
+      const values = [...new Set(teachers.flatMap(teacher => filterValues(teacher, field)).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b, "ru"));
+      select.replaceChildren(new Option(field === "institute" ? "Все институты" : field === "department" ? "Все кафедры" : "Все корпуса", ""));
+      for (const value of values) select.add(new Option(value, value));
+      select.value = values.includes(current) ? current : "";
+      filters[field] = select.value;
+      select.addEventListener("change", () => {
+        filters[field] = select.value;
+        page = 1;
+        history.replaceState(null, "", navigationUrl(home, page, input.value.trim(), false, filters));
+        render();
+      });
+    }
+    filterReset?.addEventListener("click", () => {
+      for (const [field, select] of Object.entries(filterSelects)) {
+        filters[field] = "";
+        if (select) select.value = "";
+      }
+      page = 1;
+      history.replaceState(null, "", navigationUrl(home, page, input.value.trim(), false, filters));
+      render();
+    });
+  }
+
+  function fillSuggestions() {
+    const list = document.querySelector("#search-suggestions");
+    if (!list) return;
+    const values = [...new Set(teachers.flatMap(teacher => [teacher.name, ...(teacher.subjects || [])]))]
+      .sort((a, b) => a.localeCompare(b, "ru")).slice(0, 250);
+    list.replaceChildren(...values.map(value => element("option", "", "")).map((option, index) => {
+      option.value = values[index];
+      return option;
+    }));
+  }
 
   function paginate(rows, draw, emptyBox) {
     const last = Math.max(1, Math.ceil(rows.length / pageSize));
@@ -83,7 +136,7 @@ async function initCatalog(results) {
     nav.setAttribute("aria-label", "Страницы результатов");
     function addLink(label, number) {
       const link = element("a", "btn", label);
-      const url = navigationUrl(home, number, input.value.trim(), retakes);
+      const url = navigationUrl(home, number, input.value.trim(), retakes, filters);
       url.hash = "results-title";
       link.href = url;
       nav.append(link);
@@ -137,6 +190,7 @@ async function initCatalog(results) {
   function render() {
     entry.textContent = retakes ? "← К каталогу преподавателей" : "Ближайшие пересдачи ›";
     entry.href = retakes ? home : new URL("?view=retakes#results-title", home);
+    if (filtersPanel) filtersPanel.hidden = retakes;
     title.textContent = retakes ? "Ближайшие пересдачи" : input.value.trim() ? "Результаты поиска" : "Каталог преподавателей";
     if (!teachers) return;
     if (retakes) { showSessions(); return; }
@@ -146,6 +200,9 @@ async function initCatalog(results) {
     const matches = value => words.every(word => key(value).includes(word));
     const found = [];
     for (const teacher of teachers) {
+      if (filters.institute && teacher.institute !== filters.institute) continue;
+      if (filters.department && teacher.department !== filters.department) continue;
+      if (filters.building && !(teacher.buildings || []).includes(filters.building)) continue;
       const subjects = words.length ? teacher.subjects.filter(matches) : [];
       if (matches(teacher.name) || subjects.length) found.push({teacher, subjects: subjects.length ? subjects : teacher.subjects});
     }
@@ -158,7 +215,7 @@ async function initCatalog(results) {
   function search() {
     retakes = false;
     page = 1;
-    history.replaceState(null, "", navigationUrl(home, page, input.value.trim(), false));
+    history.replaceState(null, "", navigationUrl(home, page, input.value.trim(), false, filters));
     render();
   }
   input.addEventListener("input", search);
@@ -172,6 +229,8 @@ async function initCatalog(results) {
     const response = await fetch(new URL("catalog.json",home));
     if (!response.ok) throw Error("catalog");
     ({teachers, pageSize} = await response.json());
+    fillFilters();
+    fillSuggestions();
     render();
     if (retakes) {
       window.setInterval(() => { if (retakes && !document.hidden) showSessions(); }, 60000);
@@ -191,6 +250,7 @@ function initWeekPicker(select) {
   back.href = backUrl;
   const picker = document.querySelector(".week-picker");
   const schedule = document.querySelector("#week-schedule");
+  const todaySummary = document.querySelector("#today-summary");
   const today = tyumenClock().today;
   const monday = shiftDay(today, -(new Date(today + "T00:00:00Z").getUTCDay() + 6) % 7);
   const parityKeys = ["odd","even"].filter(key => [...select.options].some(option => option.value === key));
@@ -232,6 +292,14 @@ function initWeekPicker(select) {
       (key === monday ? "Текущая неделя по Тюмени." : "Занятия с датами по расписанию ТИУ.") + recurringHint;
     const day = schedule.querySelector('[data-date="' + today + '"] h3');
     if (day && !day.querySelector("small")) day.append(element("small", "today-label", "Сегодня"));
+    if (todaySummary) {
+      const todayDay = schedule.querySelector('[data-date="' + today + '"]');
+      const lessons = todayDay ? todayDay.querySelectorAll(".lesson").length : 0;
+      todaySummary.replaceChildren(
+        element("strong", "", "Сегодня"),
+        element("span", "today-summary-text", isParity ? "Расписание по чётности недели." : lessons ? ` занятий: ${lessons}` : "занятий нет по выбранной неделе.")
+      );
+    }
   }
   prev.onclick = () => display(sequence()[sequence().indexOf(current)-1],true);
   next.onclick = () => display(sequence()[sequence().indexOf(current)+1],true);
