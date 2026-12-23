@@ -5,11 +5,23 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from timetable.database import connect, search
-from timetable.importer import load_snapshot
+from timetable.importer import group_teachers, load_snapshot
 from timetable.views import teacher_row
 
 
 class ScheduleTest(unittest.TestCase):
+    def test_import_groups_same_name_inside_one_institute_across_departments(self):
+        catalog = [
+            {"id": 436189, "name": "Гуденкова Олеся Ивановна", "department": "Кафедра Бизнес-информатики и математики",
+             "institute": "ИМЦТ", "studyForm": "full_time"},
+            {"id": 1779, "name": "Гуденкова Олеся Ивановна", "department": "Кафедра Информационных и компьютерных технологий",
+             "institute": "ИМЦТ", "studyForm": "full_time"},
+            {"id": 9000, "name": "Гуденкова Олеся Ивановна", "department": "Другая кафедра",
+             "institute": "ВИШ", "studyForm": "full_time"},
+        ]
+        groups = list(group_teachers(catalog))
+        self.assertEqual([[row["id"] for row in group] for group in groups], [[1779, 436189], [9000]])
+
     def test_catalog_shows_institute_to_distinguish_matching_names_and_departments(self):
         row = {"id": 1, "name": "Иванова Анна Петровна", "department": "Центр проектного обучения", "institute": "ВИШ"}
         self.assertIn("Центр проектного обучения · ВИШ", teacher_row(row, [], "Иванова", "name", 1))

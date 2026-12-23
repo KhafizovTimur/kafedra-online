@@ -20,15 +20,18 @@ def clean(value):
 def group_teachers(catalog):
     matches = defaultdict(list)
     for row in catalog:
-        identity = tuple(search_key(clean(row[field])) for field in ("name", "department", "institute"))
+        # One person can appear in the TIU catalog under several departments.
+        # Keep separate people with the same name when their institute differs,
+        # and merge department-level records inside one institute.
+        identity = tuple(search_key(clean(row[field])) for field in ("name", "institute"))
+        if not all(identity):
+            yield [row]
+            continue
         matches[identity].append(row)
-    for identity, rows in matches.items():
-        forms = {row["studyForm"] for row in rows}
-        if all(identity) and len(rows) == 2 and forms == {"full_time", "part_time"}:
-            yield sorted(rows, key=lambda row: row["studyForm"])
-        else:
-            for row in rows:
-                yield [row]
+    for rows in matches.values():
+        yield sorted(rows, key=lambda row: (
+            search_key(clean(row["name"])), search_key(clean(row["institute"])),
+            int(row["id"]), search_key(clean(row["department"])), row["studyForm"]))
 
 
 def lesson_timing(lesson, slots):
@@ -94,8 +97,10 @@ def load_snapshot(snapshot, database=DATABASE):
         primary = sources[0]
         teacher_id = primary["id"]
         links = [{"url": row["url"], "form": row["studyForm"]} for row in sources]
+        departments = sorted({clean(row["department"]) for row in sources if clean(row["department"])},
+                             key=search_key)
         teachers.append((teacher_id, clean(primary["name"]), search_key(clean(primary["name"])),
-                         clean(primary["department"]), clean(primary["institute"]), json.dumps(links)))
+                         "; ".join(departments), clean(primary["institute"]), json.dumps(links)))
         for row in sources:
             schedule = read_json(snapshot / f"{row['id']}.json")
             if schedule["entityType"] != "teacher" or schedule["entity"]["id"] != row["id"]:
