@@ -1,4 +1,5 @@
 import json
+import hashlib
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -9,6 +10,7 @@ from .database import search_key
 from .source import ROOT, SOURCE
 
 LAYOUT = Template((ROOT / "web" / "index.html").read_text(encoding="utf-8"))
+PAGES_VERSION = hashlib.sha256((ROOT / "web" / "pages.js").read_bytes()).hexdigest()[:12]
 WEEKDAYS = ("Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье")
 MONTHS = ("января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря")
 PARITIES = {"odd": "Нечётная неделя", "even": "Чётная неделя"}
@@ -29,7 +31,7 @@ def url(path="/", **params):
 
 
 def layout(title, content, root="/"):
-    script = f'<script src="{root}assets/session-dates.js" defer></script><script src="{root}pages.js" defer></script>'
+    script = f'<script src="{root}assets/session-dates.js" defer></script><script src="{root}pages.js?v={PAGES_VERSION}" defer></script>'
     script += f'<script src="{root}assets/teacher-tools.js" defer></script>'
     return LAYOUT.substitute(title=escape(title), source=SOURCE, content=content, root=root, script=script,
                              library=f'<a class="doc-link" href="{root}documents/">Документы</a>')
