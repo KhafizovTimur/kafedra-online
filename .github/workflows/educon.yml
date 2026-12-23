@@ -1,0 +1,38 @@
+name: Кафедра Онлайн · обновление ЭдуКона
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: kafedra-educon-refresh
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Обновить ссылки материалов курса ИМЦТ
+        working-directory: project
+        env:
+          EDUCON_COOKIE: ${{ secrets.EDUCON_COOKIE }}
+        run: |
+          python3 -m timetable.educon
+      - name: Опубликовать изменения каталога документов
+        run: |
+          if git diff --quiet -- project/data/document-links.json; then
+            echo "Новых материалов нет"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add project/data/document-links.json
+          git commit -m "Обновить материалы ЭдуКона ИМЦТ"
+          git push
