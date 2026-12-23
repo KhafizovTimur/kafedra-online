@@ -75,6 +75,15 @@ def export(destination):
     with closing(connect()) as db, db:
         db.execute("BEGIN")
         teachers = db.execute("SELECT * FROM teachers ORDER BY name_key, id").fetchall()
+        duplicate = db.execute("""
+            SELECT name_key, institute, COUNT(*) AS amount
+            FROM teachers
+            WHERE name_key <> '' AND institute <> ''
+            GROUP BY name_key, institute
+            HAVING COUNT(*) > 1
+        """).fetchone()
+        if duplicate:
+            raise ValueError("В базе остались дубли ФИО внутри одного института")
         updated = db.execute("SELECT value FROM metadata WHERE key = 'downloaded_at'").fetchone()[0]
         rows = db.execute("SELECT * FROM lessons ORDER BY teacher_id, period, day, starts, ends, subject_key, kind_key, place_key")
         schedules = defaultdict(lambda: defaultdict(list))
