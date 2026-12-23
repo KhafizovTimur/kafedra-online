@@ -254,7 +254,8 @@ async function initCatalog(results) {
     previousEvents = undefined;
     extra.replaceChildren();
     const words = key(input.value).split(/\s+/).filter(Boolean);
-    const matches = value => words.every(word => key(value).includes(word));
+    const variants = word => word.endsWith("ы") || word.endsWith("и") ? [word, word.slice(0, -1) + "а"] : [word];
+    const matches = value => words.every(word => variants(word).some(variant => key(value).includes(variant)));
     const found = [];
     for (const teacher of teachers) {
       if (filters.institute && teacher.institute !== filters.institute) continue;
